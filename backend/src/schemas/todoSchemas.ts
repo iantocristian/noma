@@ -3,9 +3,9 @@ import { z } from 'zod';
 export const createTodoSchema = z.object({
   title: z
     .string({ required_error: 'Title is required' })
+    .trim()
     .min(1, 'Title is required')
-    .max(256, 'Title must be 256 characters or less')
-    .transform((val) => val.trim()),
+    .max(256, 'Title must be 256 characters or less'),
 });
 
 export const updateTodoSchema = z.object({

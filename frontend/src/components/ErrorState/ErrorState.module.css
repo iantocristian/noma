@@ -1,0 +1,36 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--error-color, #d93025);
+}
+
+.message {
+  margin: 0 0 1rem;
+  color: var(--text-color, #1a1a1a);
+  font-size: 0.9375rem;
+}
+
+.retryButton {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 2px solid var(--primary-color, #4a90d9);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--primary-color, #4a90d9);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.retryButton:hover {
+  background: var(--primary-color, #4a90d9);
+  color: white;
+}

@@ -1,0 +1,61 @@
+.form {
+  margin-bottom: 1.5rem;
+}
+
+.inputWrapper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 2px solid var(--border-color, #e0e0e0);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+  background: var(--input-bg, #fff);
+  color: var(--text-color, #1a1a1a);
+}
+
+.input:focus {
+  border-color: var(--focus-color, #4a90d9);
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.15);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--error-color, #d93025);
+}
+
+.input::placeholder {
+  color: var(--placeholder-color, #999);
+}
+
+.button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary-color, #4a90d9);
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--primary-hover, #357abd);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 0.5rem 0 0;
+  color: var(--error-color, #d93025);
+  font-size: 0.875rem;
+}
