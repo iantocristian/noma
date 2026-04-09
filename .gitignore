@@ -1,0 +1,38 @@
+.cursor/skills
+.claude/skills
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Data
+*.db
+*.db-wal
+*.db-shm
+data/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test
+coverage/
+test-results/
+playwright-report/
+
+# Logs
+*.log
