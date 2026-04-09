@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import type { Todo } from '../types/todo';
 import { todoApi } from '../api/todoApi';
+import { useAnnounce } from '../components/LiveAnnouncer/LiveAnnouncer';
 
 export interface PendingDelete {
   todo: Todo;
@@ -28,6 +29,7 @@ export function useTodos(): UseTodosReturn {
   const [mutationError, setMutationError] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null);
   const pendingDeleteRef = useRef<PendingDelete | null>(null);
+  const announce = useAnnounce();
 
   const fetchTodos = useCallback(async () => {
     setIsLoading(true);
@@ -67,12 +69,14 @@ export function useTodos(): UseTodosReturn {
     try {
       const real = await todoApi.create(title);
       setTodos(prev => prev.map(t => t.id === optimisticTodo.id ? real : t));
+      announce('Task created');
     } catch (err) {
       setTodos(prev => prev.filter(t => t.id !== optimisticTodo.id));
       setMutationError(err instanceof Error ? err.message : 'Failed to add task');
+      announce('Failed to save task');
       throw err;
     }
-  }, []);
+  }, [announce]);
 
   const toggleTodo = useCallback(async (id: string, completed: boolean) => {
     setTodos(prev => prev.map(t => t.id === id ? { ...t, completed } : t));
@@ -81,11 +85,13 @@ export function useTodos(): UseTodosReturn {
     try {
       const updated = await todoApi.update(id, completed);
       setTodos(prev => prev.map(t => t.id === id ? updated : t));
+      announce(completed ? 'Task completed' : 'Task reactivated');
     } catch (err) {
       setTodos(prev => prev.map(t => t.id === id ? { ...t, completed: !completed } : t));
       setMutationError(err instanceof Error ? err.message : 'Failed to update task');
+      announce('Failed to save task');
     }
-  }, []);
+  }, [announce]);
 
   const commitDelete = useCallback(async (todo: Todo) => {
     try {
@@ -98,10 +104,11 @@ export function useTodos(): UseTodosReturn {
         return restored;
       });
       setMutationError('Failed to delete task. It has been restored.');
+      announce('Failed to delete task');
     }
     setPendingDelete(null);
     pendingDeleteRef.current = null;
-  }, []);
+  }, [announce]);
 
   const deleteTodo = useCallback((id: string) => {
     const todoToDelete = todos.find(t => t.id === id);
@@ -114,6 +121,7 @@ export function useTodos(): UseTodosReturn {
 
     setTodos(prev => prev.filter(t => t.id !== id));
     setMutationError(null);
+    announce('Task deleted');
 
     const timerId = setTimeout(() => {
       commitDelete(todoToDelete);
@@ -122,7 +130,7 @@ export function useTodos(): UseTodosReturn {
     const pd: PendingDelete = { todo: todoToDelete, timerId };
     setPendingDelete(pd);
     pendingDeleteRef.current = pd;
-  }, [todos, commitDelete]);
+  }, [todos, commitDelete, announce]);
 
   const undoDelete = useCallback(() => {
     if (!pendingDeleteRef.current) return;
@@ -139,7 +147,8 @@ export function useTodos(): UseTodosReturn {
 
     setPendingDelete(null);
     pendingDeleteRef.current = null;
-  }, []);
+    announce('Task restored');
+  }, [announce]);
 
   const dismissMutationError = useCallback(() => setMutationError(null), []);
 
