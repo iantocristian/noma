@@ -20,7 +20,15 @@ export function TaskItem({ id, title, completed, onToggle, onDelete }: TaskItemP
           aria-label={`Mark "${title}" as ${completed ? 'active' : 'completed'}`}
         />
         <span className={styles.checkmark} aria-hidden="true">
-          {completed ? '✓' : ''}
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+            <path
+              d="M2 6.5L4.5 9L10 3"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </span>
         <span className={styles.title}>{title}</span>
       </label>
@@ -30,7 +38,9 @@ export function TaskItem({ id, title, completed, onToggle, onDelete }: TaskItemP
         aria-label={`Delete "${title}"`}
         type="button"
       >
-        ×
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+          <path d="M4 4l8 8M12 4l-8 8"/>
+        </svg>
       </button>
     </li>
   );

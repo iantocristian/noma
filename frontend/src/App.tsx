@@ -1,4 +1,5 @@
 import { useTodos } from './hooks/useTodos';
+import { NomaLogo } from './components/NomaLogo/NomaLogo';
 import { TaskInput } from './components/TaskInput/TaskInput';
 import { TaskList } from './components/TaskList/TaskList';
 import { EmptyState } from './components/EmptyState/EmptyState';
@@ -25,27 +26,31 @@ function App() {
   return (
     <div className={styles.app}>
       <header className={styles.header}>
-        <h1 className={styles.title}>Noma</h1>
+        <NomaLogo />
       </header>
       <main className={styles.main}>
-        <TaskInput onAdd={addTodo} />
+        <div className={styles.inputSection}>
+          <TaskInput onAdd={addTodo} />
+        </div>
         {mutationError && (
           <div className={styles.mutationError} role="alert">
             <span>{mutationError}</span>
             <button onClick={dismissMutationError} type="button" aria-label="Dismiss error">
-              ×
+              &times;
             </button>
           </div>
         )}
-        {isLoading ? (
-          <LoadingState />
-        ) : error ? (
-          <ErrorState message={error} onRetry={retry} />
-        ) : todos.length === 0 ? (
-          <EmptyState />
-        ) : (
-          <TaskList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
-        )}
+        <div className={styles.content}>
+          {isLoading ? (
+            <LoadingState />
+          ) : error ? (
+            <ErrorState message={error} onRetry={retry} />
+          ) : todos.length === 0 ? (
+            <EmptyState />
+          ) : (
+            <TaskList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
+          )}
+        </div>
       </main>
       {pendingDelete && (
         <UndoToast
