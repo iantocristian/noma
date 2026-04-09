@@ -7,7 +7,7 @@ A deliberately small task app designed to be instantly useful and consistently t
 ### Docker (recommended)
 
 ```bash
-docker-compose up
+docker compose up
 ```
 
 Open [http://localhost:3001](http://localhost:3001).
@@ -97,7 +97,7 @@ cd ../e2e && npx playwright test
 │       └── types/
 ├── e2e/               # Playwright E2E tests
 ├── Dockerfile         # Multi-stage production build
-├── docker-compose.yml # Single-command deployment
+├── compose.yaml       # Single-command deployment
 └── _bmad-output/      # BMAD planning artifacts
 ```
 

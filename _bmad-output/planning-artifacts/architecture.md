@@ -54,7 +54,7 @@ Architecturally significant FRs:
 | NFR13: Visible failure state for every optimistic action | Frontend state machine must model pending/success/error per mutation |
 | NFR16: State convergence | After reload, UI matches server. Optimistic state layer must not persist stale data |
 | NFR20: Repository abstraction | Storage accessed through interface, not direct DB calls in business logic |
-| NFR21: docker-compose up + documented test commands | DX-first developer experience; no manual setup steps |
+| NFR21: docker compose up + documented test commands | DX-first developer experience; no manual setup steps |
 
 **Scale & Complexity:**
 
@@ -218,7 +218,7 @@ npm install -D typescript @types/express @types/better-sqlite3 @types/cors drizz
 | Health check | `GET /api/health` in Dockerfile | Checks process + SQLite reachability. |
 | Data persistence | Docker volume at `/data/` | SQLite at `/data/noma.db`. Survives container recreation (NFR11). |
 | Logging | Pino (standalone) | Structured JSON in production, pretty-printed in dev. Added explicitly since Express doesn't bundle a logger. |
-| Environment config | Dotenv + env vars | `.env` for dev, `docker-compose.yml` `environment:` for production. Variables: `PORT`, `DATABASE_PATH`, `NODE_ENV`, `CORS_ORIGIN`. |
+| Environment config | Dotenv + env vars | `.env` for dev, `compose.yaml` `environment:` for production. Variables: `PORT`, `DATABASE_PATH`, `NODE_ENV`, `CORS_ORIGIN`. |
 | Static serving | `express.static` | Serves frontend build in production. Single origin, no reverse proxy needed. |
 
 ### Decision Impact Analysis
@@ -286,7 +286,7 @@ npm install -D typescript @types/express @types/better-sqlite3 @types/cors drizz
 - `backend/src/server.ts` -- entry point (listen, graceful shutdown)
 
 **Config Files:**
-- Root level: `docker-compose.yml`, `.gitignore`, `README.md`
+- Root level: `compose.yaml`, `.gitignore`, `README.md`
 - Per-package: `tsconfig.json`, `package.json`, `vitest.config.ts`
 - Environment: `.env.example` checked in (template), `.env` gitignored
 
@@ -404,7 +404,7 @@ backend/__tests__/todoRepository.test.ts
 ```
 noma/
 ├── README.md
-├── docker-compose.yml
+├── compose.yaml
 ├── .gitignore
 ├── .env.example
 │
@@ -562,7 +562,7 @@ App
 | REST API (FR22-28) | `backend/src/routes/todos.ts`, `backend/src/routes/health.ts`, `backend/src/middleware/errorHandler.ts` |
 | Responsive Design (FR29-31) | CSS Modules across all components |
 | Accessibility (FR32-35) | All components (semantic HTML), `frontend/src/components/LiveAnnouncer.tsx` |
-| Deployment (FR36-38) | `docker-compose.yml`, `backend/Dockerfile`, `frontend/Dockerfile`, `.env.example` |
+| Deployment (FR36-38) | `compose.yaml`, `Dockerfile`, `.env.example` |
 
 ### Development Workflow
 
@@ -577,7 +577,7 @@ App
 - `cd e2e && npx playwright test` → E2E against production build
 
 **Production (Docker Compose):**
-- `docker-compose up` builds both images, starts backend container
+- `docker compose up` builds both images, starts backend container
 - Backend serves frontend static build via `express.static`
 - SQLite persisted to Docker volume at `/data/noma.db`
 
@@ -604,13 +604,13 @@ All 38 functional requirements and 21 non-functional requirements have explicit 
 - REST API (FR22-28): Express routes + error middleware + consistent JSON
 - Responsive Design (FR29-31): CSS Modules + responsive breakpoints
 - Accessibility (FR32-35): Semantic HTML + LiveAnnouncer + keyboard navigation
-- Deployment (FR36-38): docker-compose.yml + Dockerfile + health endpoint + env vars
+- Deployment (FR36-38): compose.yaml + Dockerfile + health endpoint + env vars
 
 **NFR Coverage Summary:**
 - Performance (NFR1-5): Express sufficient at scale, TanStack Query optimistic updates, Vite tree-shaking, content-hashed assets
 - Security (NFR6-10): Drizzle parameterized queries, React auto-escaping, helmet, Zod validation, no third-party scripts
 - Reliability (NFR11-16): Docker volumes, SQLite WAL mode, TanStack Query state convergence, visible failure states
-- Maintainability (NFR17-21): Vitest co-located tests, 5 Playwright specs, TypeScript strict, repository abstraction, docker-compose up
+- Maintainability (NFR17-21): Vitest co-located tests, 5 Playwright specs, TypeScript strict, repository abstraction, docker compose up
 
 ### Implementation Note
 
@@ -651,4 +651,4 @@ Enable SQLite WAL mode in `backend/src/db/connection.ts` via `PRAGMA journal_mod
 - Co-located test structure ensures test coverage stays discoverable
 
 **First Implementation Priority:**
-Project scaffolding -- run initialization commands from Starter Template section, configure TypeScript strict mode, set up Vitest configs, create docker-compose.yml skeleton.
+Project scaffolding -- run initialization commands from Starter Template section, configure TypeScript strict mode, set up Vitest configs, create compose.yaml skeleton.
