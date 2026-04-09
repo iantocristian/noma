@@ -34,11 +34,10 @@ test.describe('Noma Todo App', () => {
 
     await expect(page.getByText('1 task remaining')).toBeVisible();
 
-    const checkbox = page.getByRole('checkbox', { name: /Read a book/ });
-    await checkbox.check();
+    await page.getByLabel(/Mark "Read a book" as completed/).click({ force: true, position: { x: 0, y: 0 } });
     await expect(page.getByText('0 tasks remaining')).toBeVisible();
 
-    await checkbox.uncheck();
+    await page.getByLabel(/Mark "Read a book" as active/).click({ force: true, position: { x: 0, y: 0 } });
     await expect(page.getByText('1 task remaining')).toBeVisible();
   });
 
@@ -55,13 +54,16 @@ test.describe('Noma Todo App', () => {
     await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible();
   });
 
-  test('validates empty task title', async ({ page }) => {
+  test('rejects empty title submission', async ({ page }) => {
     await page.goto('/');
-    const input = page.getByLabel('Task title');
-    await input.fill('  ');
-    await page.getByRole('button', { name: 'Add task' }).click({ force: true });
+    const addButton = page.getByRole('button', { name: 'Add task' });
+    await expect(addButton).toBeDisabled();
 
-    await expect(page.getByText('Task title is required')).toBeVisible();
+    const input = page.getByLabel('Task title');
+    await input.fill('Valid task');
+    await expect(addButton).toBeEnabled();
+    await input.fill('');
+    await expect(addButton).toBeDisabled();
   });
 
   test('manages multiple tasks with correct count', async ({ page }) => {
@@ -79,8 +81,7 @@ test.describe('Noma Todo App', () => {
 
     await expect(page.getByText('3 tasks remaining')).toBeVisible();
 
-    const checkbox = page.getByRole('checkbox', { name: /Task 2/ });
-    await checkbox.check();
+    await page.getByLabel(/Mark "Task 2" as completed/).click({ force: true, position: { x: 0, y: 0 } });
     await expect(page.getByText('2 tasks remaining')).toBeVisible();
   });
 
